@@ -1,0 +1,1336 @@
+/* 喜刷刷局域网对战版 - Apple 风格样式文件 */
+
+:root {
+    --primary-color: #007AFF;
+    --success-color: #34C759;
+    --warning-color: #FF9500;
+    --danger-color: #FF3B30;
+    --text-primary: #1d1d1f;
+    --text-secondary: #86868b;
+    --bg-light: #f5f5f7;
+    --bg-white: var(--bg-white);
+    --border-color: #d2d2d7;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg-white);
+    min-height: 100vh;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+.lobby-main {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 15px;
+    background: white;
+}
+
+@media (max-width: 600px) {
+    .lobby-main {
+        max-width: 100%;
+    }
+}
+
+.screen {
+    background: var(--bg-light);
+}
+
+#lobby-screen {
+    background: white;
+}
+
+#app {
+    min-height: 100vh;
+}
+
+/* 屏幕管理 */
+.screen {
+    display: none;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* 登录界面 */
+.login-container {
+    background: var(--bg-white);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 480px;
+    width: 90%;
+    margin: auto;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+}
+
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    background: var(--primary-color);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+}
+
+.login-form {
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: var(--bg-light);
+    color: var(--text-primary);
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-lg {
+    padding: 16px 32px;
+    font-size: 1.1rem;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* 大厅界面 */
+.lobby-container {
+    background: var(--bg-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+}
+
+.lobby-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 1.2rem;
+}
+
+.badge {
+    background: rgba(255,255,255,0.2);
+    padding: 8px 16px;
+    border-radius: 20px;
+}
+
+.lobby-main {
+    flex: 1;
+    padding: 15px;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+    .lobby-main {
+        max-width: 100%;
+    }
+}
+
+.match-section, .shop-section, .leaderboard-section, .inventory-section {
+    margin-bottom: 40px;
+}
+
+.match-section h2, .shop-section h2, .leaderboard-section h2, .inventory-section h2 {
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+/* 背包样式 */
+.inventory-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.inventory-slot {
+    width: 50px;
+    height: 50px;
+    background: var(--bg-light);
+    border: 2px dashed var(--border-color);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.inventory-slot.occupied {
+    border-style: solid;
+    border-color: var(--primary-color);
+    background: white;
+}
+
+.inventory-slot .item-count {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    background: var(--primary-color);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+.status-card {
+    background: var(--bg-light);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.status-text {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+}
+
+/* 等待动画 */
+.waiting-info {
+    text-align: center;
+    padding: 40px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #e9ecef;
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+.spinner-lg {
+    width: 80px;
+    height: 80px;
+    border-width: 6px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.waiting-count {
+    color: var(--text-secondary);
+    margin-top: 10px;
+}
+
+/* 商店 */
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.shop-item {
+    background: var(--bg-light);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.shop-item:hover {
+    transform: translateY(-5px);
+}
+
+.item-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.item-name {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.item-price {
+    color: var(--warning-color);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.btn-buy {
+    background: var(--success-color);
+    color: white;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-buy:hover {
+    transform: scale(1.05);
+}
+
+/* 排行榜 */
+.leaderboard-table {
+    background: var(--bg-light);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.leaderboard-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+    padding: 15px;
+    text-align: left;
+}
+
+.leaderboard-table th {
+    background: var(--primary-color);
+    color: white;
+    font-weight: 600;
+}
+
+.leaderboard-table tr:nth-child(even) {
+    background: rgba(0,0,0,0.02);
+}
+
+.leaderboard-table tr:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+.loading {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 40px !important;
+}
+
+/* 对战界面 */
+.battle-container {
+    background: var(--bg-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.battle-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.match-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.round-info {
+    font-size: 1.2rem;
+}
+
+.role-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 8px 16px;
+    border-radius: 20px;
+}
+
+.battle-main {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.battle-stage {
+    background: linear-gradient(to bottom, var(--bg-light), var(--bg-white));
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.entity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 200px;
+}
+
+.hp-bar {
+    width: 100%;
+    height: 10px;
+    background: #e9ecef;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.hp-fill {
+    height: 100%;
+    background: var(--success-color);
+    transition: width 0.5s ease-out;
+}
+
+.avatar {
+    font-size: 80px;
+    margin-bottom: 10px;
+}
+
+.entity-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.hp-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.battle-message {
+    background: var(--bg-light);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.quiz-panel {
+    flex: 1;
+    background: var(--bg-light);
+    border-radius: 15px;
+    padding: 30px;
+}
+
+.question-header {
+    margin-bottom: 25px;
+}
+
+.question-type {
+    display: inline-block;
+    background: var(--primary-color);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.question-text {
+    font-size: 1.3rem;
+    color: var(--text-primary);
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.option-btn {
+    background: var(--bg-white);
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.option-btn:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.option-btn.selected {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.option-tag {
+    font-size: 1.2rem;
+    font-weight: 700;
+    min-width: 35px;
+}
+
+.action-btns {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.main-btn {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+}
+
+/* 等待遮罩 */
+.waiting-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.waiting-content {
+    background: white;
+    padding: 50px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.waiting-content h3 {
+    margin: 20px 0 10px;
+    color: var(--text-primary);
+}
+
+.waiting-content p {
+    color: var(--text-secondary);
+}
+
+/* 结算界面 */
+.result-container {
+    background: var(--bg-white);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.result-content {
+    text-align: center;
+    padding: 60px;
+}
+
+.result-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+.result-title {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: var(--text-primary);
+}
+
+.result-details {
+    background: var(--bg-light);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.result-details p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+.result-actions {
+    display: flex;
+    justify-content: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .login-container {
+        padding: 30px 20px;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .battle-stage {
+        padding: 20px;
+    }
+    
+    .avatar {
+        font-size: 60px;
+    }
+}
+
+/* 闪烁动画 */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+.blink {
+    animation: blink 1s infinite;
+}
+
+/* 战斗道具栏 */
+.battle-items {
+    display: flex;
+    gap: 8px;
+}
+
+.battle-items .item-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.3);
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.battle-items .item-btn:hover:not(:disabled) {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.1);
+}
+
+.battle-items .item-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.battle-items .item-btn.has-item {
+    border-color: #ffd700;
+    box-shadow: 0 0 10px rgba(255,215,0,0.5);
+}
+
+/* 头像选择 */
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.avatar-option {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    background: #f0f0f0;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.avatar-option:hover {
+    background: #e0e0e0;
+    transform: scale(1.1);
+}
+
+.avatar-option.selected {
+    border-color: var(--primary-color);
+    background: #e8edff;
+}
+
+.avatar-small {
+    font-size: 24px;
+    margin-right: 8px;
+}
+
+/* 背包格子 */
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.inventory-slot {
+    width: 60px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+    border-radius: 6px;
+    font-size: 14px;
+    border: 1px dashed #ccc;
+}
+
+.inventory-slot.occupied {
+    border-style: solid;
+    border-color: #ddd;
+    background: #fafafa;
+}
+
+.inventory-slot.weapon {
+    background: #fff3e0;
+    border-color: #ffb74d;
+    cursor: pointer;
+}
+
+.inventory-slot.weapon:hover {
+    background: #ffe0b2;
+}
+
+/* 已装备武器 */
+.equipped-weapon {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: linear-gradient(135deg, #ff9800, #f57c00);
+    color: white;
+    border-radius: 6px;
+    font-size: 14px;
+    display: none;
+}
+
+/* 商店数量显示 */
+.shop-item {
+    position: relative;
+}
+
+.item-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #e74c3c;
+    color: white;
+    font-size: 11px;
+    padding: 2px 5px;
+    border-radius: 10px;
+    min-width: 18px;
+    text-align: center;
+}
+
+.item-count:empty {
+    display: none;
+}
+
+/* 武器显示 */
+.player-weapon {
+    font-size: 20px;
+    margin-top: 5px;
+    padding: 4px 8px;
+    background: linear-gradient(135deg, #ff9800, #f57c00);
+    color: white;
+    border-radius: 12px;
+    display: none;
+}
+
+.player-weapon.visible {
+    display: block;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* 对战界面自适应 */
+.battle-container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+.battle-arena {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.player-card {
+    flex: 1;
+    max-width: 200px;
+    padding: 10px;
+    background: var(--bg-light);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.player-avatar {
+    font-size: 36px;
+}
+
+.vs-divider {
+    font-size: 20px;
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+.answer-section {
+    margin: 15px 0;
+}
+
+.question-box {
+    background: var(--bg-light);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.question-box h3 {
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.answer-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.answer-option {
+    padding: 12px;
+    font-size: 14px;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.answer-option:hover {
+    border-color: var(--primary-color);
+}
+
+.answer-option.selected {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.battle-items {
+    margin: 15px 0;
+}
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.item-btn {
+    padding: 8px;
+    font-size: 12px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.item-btn.has-item {
+    background: #e8f5e9;
+    border-color: #4caf50;
+}
+
+.item-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 响应式调整 */
+@media (max-width: 600px) {
+    .battle-arena {
+        flex-direction: column;
+    }
+    
+    .player-card {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .answer-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .items-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .inventory-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .avatar-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* 大厅自适应 */
+.lobby-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+}
+
+.lobby-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.lobby-main {
+    padding: 10px;
+}
+
+.match-section, .shop-section, .inventory-section, .leaderboard-section {
+    margin-bottom: 15px;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: #f5f5f5;
+    border-radius: 6px;
+    flex-wrap: wrap;
+}
+
+/* 道具悬停提示 */
+.item-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px;
+    font-size: 12px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.item-btn .item-icon {
+    font-size: 24px;
+}
+
+.item-btn .item-tooltip {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.item-btn:hover .item-tooltip {
+    display: block;
+}
+
+.item-btn.has-item {
+    background: #e8f5e9;
+    border-color: #4caf50;
+}
+
+.item-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 对战结果提示 */
+.battle-message {
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.battle-message.info {
+    background: #e3f2fd;
+    color: #1976d2;
+    border: 2px solid #1976d2;
+}
+
+.battle-message.success {
+    background: #e8f5e9;
+    color: #388e3c;
+    border: 2px solid #388e3c;
+}
+
+.battle-message.danger {
+    background: #ffebee;
+    color: #d32f2f;
+    border: 2px solid #d32f2f;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 答案按钮 */
+.answer-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+/* 结果界面动画 */
+.result-container {
+    text-align: center;
+    padding: 30px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.result-animation {
+    margin-bottom: 20px;
+}
+
+#result-emoji {
+    font-size: 80px;
+    display: inline-block;
+    animation: bounceIn 0.8s ease-out;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+#result-title {
+    font-size: 32px;
+    margin-bottom: 20px;
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.result-content {
+    margin-bottom: 30px;
+}
+
+.result-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-label {
+    font-size: 16px;
+    color: #666;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+#result-reason {
+    color: #888;
+    font-size: 14px;
+}
+
+/* 响应式 */
+@media (max-width: 600px) {
+    .battle-arena {
+        flex-direction: column;
+    }
+    
+    .player-card {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .answer-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .items-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .inventory-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .avatar-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+    
+    .battle-container {
+        padding: 5px;
+    }
+    
+    .battle-arena {
+        gap: 5px;
+    }
+    
+    .player-card {
+        padding: 8px;
+    }
+    
+    .player-avatar {
+        font-size: 28px;
+    }
+    
+    .answer-actions {
+        flex-direction: column;
+    }
+    
+    .answer-actions .btn {
+        width: 100%;
+    }
+}
+
+/* 道具和武器栏并排 */
+.battle-items-weapons {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.battle-items, .battle-weapons {
+    flex: 1;
+    min-width: 150px;
+}
+
+.battle-items h4, .battle-weapons h4 {
+    margin-bottom: 10px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.battle-weapons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 武器栏位统一大小 - 见下方 battle-weapons .weapon-slot */
+
+/* 对战header布局 */
+.battle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: var(--primary-color);
+    color: white;
+}
+
+.battle-header .battle-info {
+    font-size: 16px;
+}
+
+.battle-header .btn-danger {
+    background: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* 道具为空时显示空白 */
+.item-btn:not(.has-item) {
+    background: #f5f5f5;
+    opacity: 0.5;
+}
+
+/* 战斗背包格子 */
+.battle-inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    justify-items: center;
+}
+
+.battle-inventory-slot {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    background: var(--bg-light);
+    border: 2px dashed var(--border-color);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.battle-inventory-slot.has-item {
+    border-style: solid;
+    border-color: var(--primary-color);
+    background: white;
+}
+
+.battle-inventory-slot.weapon {
+    background: #fff3e0;
+    border-color: #ff9800;
+}
+
+.battle-inventory-slot.has-item:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-sm);
+}
+
+/* 武器栏位统一大小 */
+.battle-weapons .weapon-slot {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    background: var(--bg-light);
+    border: 2px dashed var(--border-color);
+    border-radius: 10px;
+}
+
+.battle-weapons .weapon-slot.equipped {
+    background: #fff3e0;
+    border-color: #ff9800;
+    border-style: solid;
+}
+
+.battle-weapons .weapon-slot:empty::before {
+    content: "📦";
+    opacity: 0.3;
+    font-size: 24px;
+}

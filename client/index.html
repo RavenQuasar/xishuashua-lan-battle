@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>喜刷刷 - 局域网对战版</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 登录界面 -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <h1 class="title">🎮 喜刷刷</h1>
+                <h2 class="subtitle">局域网对战版</h2>
+                <div class="login-form">
+                    <div class="form-group">
+                        <label>选择头像</label>
+                        <div id="avatar-select" class="avatar-grid"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="username">学生姓名</label>
+                        <input type="text" id="username" placeholder="请输入你的姓名" maxlength="20">
+                    </div>
+                    <button id="login-btn" class="btn btn-primary">开始游戏</button>
+                </div>
+                <div class="status-info">
+                    <span id="online-count">在线玩家：0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 大厅界面 -->
+        <div id="lobby-screen" class="screen">
+            <div class="lobby-container">
+                <header class="lobby-header">
+                    <div class="user-info">
+                        <span id="user-avatar" class="avatar-small"></span>
+                        <span id="display-username"></span>
+                        <span class="badge">🏆 <span id="medal-count">0</span></span>
+                        <span class="badge">💰 <span id="gold-count">0</span></span>
+                    </div>
+                    <button id="logout-btn" class="btn btn-secondary">退出</button>
+                </header>
+
+                <main class="lobby-main">
+                    <!-- 匹配区域 -->
+                    <section class="match-section">
+                        <h2>⚔️ 对战匹配</h2>
+                        <div id="match-status" class="status-card">
+                            <p class="status-text">等待开始匹配...</p>
+                            <button id="start-match-btn" class="btn btn-primary btn-lg">开始匹配</button>
+                        </div>
+                        <div id="waiting-info" class="waiting-info" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>正在寻找对手...</p>
+                            <p class="waiting-count">当前等待人数：<span id="waiting-count">0</span></p>
+                        </div>
+                    </section>
+
+                    <!-- 商店区域 -->
+                    <section id="shop-section" class="shop-section">
+                        <h2>🛒 道具商店</h2>
+                        <div class="shop-grid">
+                            <div class="shop-item">
+                                <div class="item-icon">🍎 <span class="item-count" data-item="heal"></span></div>
+                                <div class="item-name">回血道具</div>
+                                <div class="item-price">💰 5G</div>
+                                <button class="btn btn-buy" data-item="heal" data-price="5">购买</button>
+                            </div>
+                            <div class="shop-item">
+                                <div class="item-icon">🛡️ <span class="item-count" data-item="shield"></span></div>
+                                <div class="item-name">抵挡道具</div>
+                                <div class="item-price">💰 10G</div>
+                                <button class="btn btn-buy" data-item="shield" data-price="10">购买</button>
+                            </div>
+                            <div class="shop-item">
+                                <div class="item-icon">⚡ <span class="item-count" data-item="doubleDmg"></span></div>
+                                <div class="item-name">双倍伤害</div>
+                                <div class="item-price">💰 10G</div>
+                                <button class="btn btn-buy" data-item="doubleDmg" data-price="10">购买</button>
+                            </div>
+                            <div class="shop-item">
+                                <div class="item-icon">❓ <span class="item-count" data-item="randomAnswer"></span></div>
+                                <div class="item-name">随机答案</div>
+                                <div class="item-price">💰 15G</div>
+                                <button class="btn btn-buy" data-item="randomAnswer" data-price="15">购买</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 背包区域 -->
+                    <section id="inventory-section" class="inventory-section">
+                        <h2>🎒 背包 <span class="inventory-count"></span></h2>
+                        <div id="lobby-inventory" class="inventory-grid"></div>
+                        <div id="equipped-weapon" class="equipped-weapon"></div>
+                    </section>
+
+                    <!-- 排行榜 -->
+                    <section class="leaderboard-section">
+                        <h2>🏆 排行榜</h2>
+                        <div id="leaderboard-list" class="leaderboard-list"></div>
+                    </section>
+                </main>
+            </div>
+        </div>
+
+        <!-- 对战界面 -->
+        <div id="battle-screen" class="screen">
+            <div class="battle-container">
+                <header class="battle-header">
+                    <div class="battle-info">
+                        <span class="round-info">第 <span id="round-number">1</span> 题</span>
+                    </div>
+                    <button id="surrender-btn" class="btn btn-danger">认输</button>
+                </header>
+
+                <main class="battle-main">
+                    <!-- 对战结果提示 -->
+                    <div id="battle-message" class="battle-message" style="display: none;"></div>
+
+                    <!-- 对战区域 -->
+                    <div class="battle-arena">
+                        <!-- 玩家A（我方） -->
+                        <div class="player-card player-self">
+                            <div class="player-avatar" id="my-avatar">🧝🏻‍♀️</div>
+                            <div class="player-name" id="my-name">我</div>
+                            <div class="hp-bar">
+                                <div class="hp-fill" id="my-hp-fill" style="width: 100%"></div>
+                                <span class="hp-text"><span id="my-hp">300</span>/300</span>
+                            </div>
+                            <div class="player-status">
+                                <span class="status-shield" id="my-shield" style="display: none;">🛡️</span>
+                                <span class="status-double" id="my-double" style="display: none;">⚡</span>
+                            </div>
+                        </div>
+
+                        <!-- VS -->
+                        <div class="vs-divider">VS</div>
+
+                        <!-- 玩家B（对手） -->
+                        <div class="player-card player-opponent">
+                            <div class="player-avatar" id="opponent-avatar">🧙🏻</div>
+                            <div class="player-name" id="opponent-name">对手</div>
+                            <div class="hp-bar">
+                                <div class="hp-fill" id="opponent-hp-fill" style="width: 100%"></div>
+                                <span class="hp-text"><span id="opponent-hp">300</span>/300</span>
+                            </div>
+                            <div class="player-status">
+                                <span class="status-shield" id="opponent-shield" style="display: none;">🛡️</span>
+                                <span class="status-double" id="opponent-double" style="display: none;">⚡</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 道具栏和武器栏 -->
+                    <div class="battle-items-weapons">
+                        <div class="battle-items">
+                            <h4>🎒 背包</h4>
+                            <div id="battle-inventory" class="battle-inventory-grid"></div>
+                        </div>
+                        <div class="battle-weapons">
+                            <h4>⚔️ 武器</h4>
+                            <div class="weapon-slot" id="battle-weapon-slot"></div>
+                        </div>
+                    </div>
+
+                    <!-- 答题区域 -->
+                    <div class="answer-section">
+                        <div class="question-box">
+                            <h3 id="question-text">加载中...</h3>
+                        </div>
+                        <div id="answer-options" class="answer-options"></div>
+                        <div class="answer-actions">
+                            <button id="submit-answer-btn" class="btn btn-primary btn-lg" disabled>提交答案</button>
+                            <span id="countdown-timer" class="countdown-timer" style="display: none;">⏱️ <span id="countdown-seconds">15</span>秒</span>
+                            <button id="waiting-opponent" class="btn btn-lg" style="display: none; background: #999; color: white;">等待对方提交答案...</button>
+                            <button id="confirm-round-btn" class="btn btn-primary btn-lg" style="display: none;">下一题</button>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- 结果界面 -->
+        <div id="result-screen" class="screen">
+            <div class="result-container">
+                <div class="result-animation">
+                    <span id="result-emoji">🏆</span>
+                </div>
+                <h1 id="result-title">游戏结束</h1>
+                <div class="result-content">
+                    <div class="result-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">❤️ 你的血量</span>
+                            <span class="stat-value" id="result-my-hp">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">💰 获得金币</span>
+                            <span class="stat-value" id="result-gold">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">🏆 获得勋章</span>
+                            <span class="stat-value" id="result-medals">0</span>
+                        </div>
+                    </div>
+                    <p id="result-reason"></p>
+                </div>
+                <button id="back-to-lobby-result-btn" class="btn btn-primary btn-lg">返回大厅</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.js"></script>
+    <script src="/game.js"></script>
+</body>
+</html>

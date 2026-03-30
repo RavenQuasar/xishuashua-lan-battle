@@ -1,0 +1,22 @@
+# Mac files
+.DS_Store
+._*
+
+# Node_modules (can be installed via npm install)
+node_modules/
+
+# Logs
+logs/
+*.log
+
+# Data files (optional - can be regenerated)
+data/
+backups/
+
+# IDE
+.vscode/
+.idea/
+
+# Temp files
+*.swp
+*.tmp
